@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official Peace Offering 🌸</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Quicksand & Playfair Display for warm, cozy typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            babyPink: '#FADADD',
+            blushBg: '#FFF0F5',
+            softRose: '#F4C2C2',
+            maroonDeep: '#6B1D2F',
+            maroonRich: '#800020',
+            maroonLight: '#9E2A47',
+          },
+          fontFamily: {
+            sans: ['Quicksand', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          animation: {
+            'float-slow': 'floatSlow 5s ease-in-out infinite',
+            'float-reverse': 'floatReverse 6s ease-in-out infinite',
+            'pop-in': 'popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+            'pulse-soft': 'pulseSoft 2.5s infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-6px) rotate(3deg)' },
+            },
+            floatReverse: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(6px) rotate(-3deg)' },
+            },
+            popIn: {
+              '0%': { opacity: '0', transform: 'scale(0.88) translateY(12px)' },
+              '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { transform: 'scale(1)' },
+              '50%': { transform: 'scale(1.03)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle background texture & smooth transitions */
+    body {
+      background: radial-gradient(circle at top left, #FADADD 0%, #FFF0F5 48%, #FADADD 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Confetti / Petal canvas overlay */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Voucher dashed border styling */
+    .voucher-ticket {
+      background-image: linear-gradient(135deg, #FFF7FA 0%, #FADADD 100%);
+      box-shadow: 0 12px 30px -8px rgba(107, 29, 47, 0.22);
+    }
+
+    /* Smooth button dodge transition */
+    #mad-btn {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, font-size 0.2s ease;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body class="font-sans text-maroonDeep flex items-center justify-center p-4 sm:p-6 selection:bg-maroonDeep selection:text-blushBg">
+
+  <!-- Fullscreen Celebration Canvas for Falling Lily Petals & Sparkles -->
+  <canvas id="celebration-canvas"></canvas>
+
+  <!-- Main Card Container -->
+  <main class="relative w-full max-w-md bg-white/85 backdrop-blur-md border-2 border-babyPink rounded-3xl shadow-[0_20px_50px_rgba(107,29,47,0.14)] p-6 sm:p-8 overflow-hidden animate-pop-in">
+
+    <!-- Decorative Corner Lily SVG: Top Left -->
+    <div class="pointer-events-none absolute -top-5 -left-5 w-28 h-28 text-maroonDeep/85 animate-float-slow" aria-hidden="true">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Soft Blush Petals -->
+        <path d="M58 58C42 32 18 22 10 26C14 42 32 56 58 58Z" fill="#FADADD" stroke="#800020" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M58 58C52 28 62 8 72 6C78 22 72 44 58 58Z" fill="#F6C6D0" stroke="#800020" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M58 58C80 42 104 42 110 50C98 62 76 66 58 58Z" fill="#FADADD" stroke="#800020" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M58 58C40 74 28 96 34 104C48 96 58 78 58 58Z" fill="#F6C6D0" stroke="#800020" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M58 58C76 74 86 96 80 104C66 96 58 78 58 58Z" fill="#FFF0F5" stroke="#800020" stroke-width="1.6" stroke-linejoin="round"/>
+        <!-- Lily Stamens -->
+        <path d="M58 58C45 48 36 44 30 44" stroke="#6B1D2F" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="29" cy="44" r="2.2" fill="#800020"/>
+        <path d="M58 58C62 42 66 32 69 27" stroke="#6B1D2F" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="69" cy="26" r="2.2" fill="#800020"/>
+        <path d="M58 58C72 56 82 57 88 59" stroke="#6B1D2F" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="89" cy="59" r="2.2" fill="#800020"/>
+      </svg>
+    </div>
+
+    <!-- Decorative Corner Lily SVG: Bottom Right -->
+    <div class="pointer-events-none absolute -bottom-6 -right-6 w-28 h-28 text-maroonDeep/85 rotate-180 animate-float-reverse" aria-hidden="true">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M58 58C42 32 18 22 10 26C14 42 32 56 58 58Z" fill="#FADADD" stroke="#800020" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M58 58C52 28 62 8 72 6C78 22 72 44 58 58Z" fill="#F6C6D0" stroke="#800020" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M58 58C80 42 104 42 110 50C98 62 76 66 58 58Z" fill="#FADADD" stroke="#800020" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M58 58C40 74 28 96 34 104C48 96 58 78 58 58Z" fill="#F6C6D0" stroke="#800020" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M58 58C76 74 86 96 80 104C66 96 58 78 58 58Z" fill="#FFF0F5" stroke="#800020" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M58 58C45 48 36 44 30 44" stroke="#6B1D2F" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="29" cy="44" r="2.2" fill="#800020"/>
+        <path d="M58 58C62 42 66 32 69 27" stroke="#6B1D2F" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="69" cy="26" r="2.2" fill="#800020"/>
+      </svg>
+    </div>
+
+    <!-- Top Header Section -->
+    <header class="relative z-10 text-center mt-2">
+      <!-- Lighthearted Status Badge -->
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-babyPink/90 border border-maroonRich/20 text-maroonRich text-xs font-bold tracking-wider uppercase shadow-sm mb-3">
+        <span>🌷</span>
+        <span>Official Peace Offering</span>
+        <span>🌷</span>
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold text-maroonDeep leading-tight">
+        Okay, I messed up a little...
+      </h1>
+      <p class="text-xs font-semibold text-maroonLight/80 mt-1 tracking-wide">
+        Long-Distance Emergency Delivery 💌
+      </p>
+    </header>
+
+    <!-- Sincere & Cheerful Apology Note -->
+    <section class="relative z-10 mt-5 bg-blushBg/90 border border-babyPink rounded-2xl p-4 sm:p-5 text-center shadow-inner">
+      <p class="text-sm sm:text-[15px] leading-relaxed font-medium text-maroonDeep">
+        I really hate making you upset—especially when I’m far away and can’t just give you a huge hug in person to make you smile right away. 
+      </p>
+      <p class="text-sm sm:text-[15px] leading-relaxed font-semibold text-maroonRich mt-2.5">
+        You mean the world to me. Forgive me? 🥺🌸
+      </p>
+    </section>
+
+    <!-- Interactive Mood Booster / Hug Section (Screenshot & Send Back) -->
+    <section class="relative z-10 mt-5">
+      <div class="flex items-center justify-between mb-2 px-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-maroonRich/90">
+          ✨ Pick your peace offering:
+        </span>
+        <span id="hug-counter-badge" class="text-xs font-bold bg-maroonDeep text-blushBg px-2.5 py-0.5 rounded-full shadow-sm transition-transform">
+          Love sent: 0 💕
+        </span>
+      </div>
+
+      <!-- Kiss & Hug Toggle Pills -->
+      <div class="grid grid-cols-2 gap-3" id="mood-grid">
+        <button type="button" data-mood="Sweet Kiss 😘" class="mood-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-babyPink bg-white hover:bg-blushBg text-sm sm:text-base font-bold text-maroonDeep transition-all active:scale-95 shadow-sm">
+          <span class="text-lg">😘</span>
+          <span>Kiss</span>
+        </button>
+        <button type="button" data-mood="Big Bear Hug 🤗" class="mood-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-babyPink bg-white hover:bg-blushBg text-sm sm:text-base font-bold text-maroonDeep transition-all active:scale-95 shadow-sm">
+          <span class="text-lg">🤗</span>
+          <span>Hug</span>
+        </button>
+      </div>
+
+      <!-- Dynamic feedback text when she taps Kiss or Hug -->
+      <p id="mood-feedback" class="text-center text-xs font-semibold text-maroonLight mt-2.5 min-h-[18px] transition-opacity">
+        Tap Kiss, Hug, or both to claim! 💕
+      </p>
+    </section>
+
+    <!-- Playful Decision / Apology Buttons Section -->
+    <section id="decision-section" class="relative z-10 mt-5 pt-4 border-t border-babyPink/80">
+      <div class="flex flex-col items-center gap-3">
+        <!-- Primary Forgive Button -->
+        <button
+          id="forgive-btn"
+          type="button"
+          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-maroonDeep to-maroonRich hover:from-maroonRich hover:to-maroonLight text-blushBg font-bold text-base shadow-[0_8px_20px_rgba(128,0,32,0.28)] hover:shadow-[0_10px_25px_rgba(128,0,32,0.38)] transition-all active:scale-95 animate-pulse-soft cursor-pointer"
+        >
+          Okay fine, forgiven 🌸
+        </button>
+
+        <!-- Playful Dodging "Still a little mad" Button -->
+        <div id="mad-arena" class="relative w-full flex flex-col items-center justify-center min-h-[76px] pt-1">
+          <button
+            id="mad-btn"
+            type="button"
+            class="relative z-20 py-2.5 px-5 rounded-2xl bg-babyPink/80 hover:bg-babyPink border border-maroonRich/25 text-maroonDeep font-semibold text-xs sm:text-sm shadow-sm cursor-pointer select-none"
+          >
+            Still a little mad 😤
+          </button>
+          <p id="mad-excuse-text" class="text-[11px] font-semibold text-maroonLight/90 mt-2 min-h-[16px] text-center transition-opacity">
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hidden Cozy Peace Offering Voucher (Revealed on Forgiveness!) -->
+    <section id="voucher-section" class="hidden relative z-10 mt-5 pt-4 border-t border-babyPink animate-pop-in">
+      <div class="voucher-ticket border-2 border-dashed border-maroonRich rounded-2xl p-4 sm:p-5 text-center relative overflow-hidden">
+        <!-- Small Decorative Lily Icon inside Voucher -->
+        <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-maroonDeep text-blushBg text-lg mb-2 shadow">
+          🌸
+        </div>
+        <div class="text-[11px] font-bold uppercase tracking-widest text-maroonRich">
+          Official Peace Offering Voucher
+        </div>
+        <h2 class="font-serif text-xl font-bold text-maroonDeep mt-1">
+          Redeemable Anytime!
+        </h2>
+        <p class="text-xs sm:text-sm font-semibold text-maroonDeep/90 mt-2 bg-white/80 rounded-xl p-3 border border-babyPink">
+          🎟️ <strong>1x Full Control Over Our Next Hangout / Game Session</strong> + Unlimited Kisses, Hugs & Zero Excuses
+        </p>
+
+        <!-- Summary of her chosen Kiss / Hug offering -->
+        <div id="voucher-chosen-mood" class="mt-2.5 text-xs font-bold text-maroonRich">
+          Bonus Claimed: Sweet Kiss 😘 & Big Bear Hug 🤗
+        </div>
+
+        <!-- Copy / Screenshot Prompt -->
+        <div class="mt-3 flex flex-col sm:flex-row gap-2 justify-center">
+          <button
+            id="copy-receipt-btn"
+            type="button"
+            class="py-2 px-4 rounded-xl bg-maroonDeep hover:bg-maroonRich text-blushBg text-xs font-bold transition-all active:scale-95 shadow"
+          >
+            Copy Receipt to Send Back 📋
+          </button>
+        </div>
+        <p id="copy-status" class="text-[11px] font-semibold text-maroonLight mt-1.5 min-h-[16px]">
+          Or screenshot this voucher & send it to me! 💌
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * Interactive Apology Card Logic
+     * Handles playful button dodging, mood booster toggles, hug counter,
+     * receipt copying, and a celebratory lily-petal & sparkle canvas animation.
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      const madBtn = document.getElementById('mad-btn');
+      const madArena = document.getElementById('mad-arena');
+      const madExcuseText = document.getElementById('mad-excuse-text');
+      const forgiveBtn = document.getElementById('forgive-btn');
+      const decisionSection = document.getElementById('decision-section');
+      const voucherSection = document.getElementById('voucher-section');
+      const voucherChosenMood = document.getElementById('voucher-chosen-mood');
+      const hugCounterBadge = document.getElementById('hug-counter-badge');
+      const moodFeedback = document.getElementById('mood-feedback');
+      const moodBtns = document.querySelectorAll('.mood-btn');
+      const copyReceiptBtn = document.getElementById('copy-receipt-btn');
+      const copyStatus = document.getElementById('copy-status');
+
+      let hugCount = 0;
+      let selectedMoods = new Set();
+      let madAttempts = 0;
+
+      // Funny playful excuses when she tries to click or hover "Still a little mad"
+      const funnyExcuses = [
+        "Error 404: Mad not found 🙈",
+        "Nice try, too slow! 💨",
+        "Button temporarily out of service 🔧",
+        "My bad, look how cute I am 🥺",
+        "Are you sureee? Think about the hugs! 🤗",
+        "Okay okay I'm sorryyy 😭",
+        "Oops, slipped on a lily petal! 🌷",
+        "System override: Forgiveness required 🌸"
+      ];
+
+      /**
+       * Playful Dodging Logic for "Still a little mad 😤"
+       * Moves the button within safe bounds inside the card without covering the Forgive button,
+       * updates both the button label and the tiny excuse caption, and gently scales the Forgive button up.
+       */
+      function dodgeMadButton(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+
+        const excuse = funnyExcuses[madAttempts % funnyExcuses.length];
+        madAttempts++;
+
+        // Update button text & playful status line
+        madBtn.textContent = excuse;
+        madExcuseText.textContent = madAttempts >= 3
+          ? "Hint: the big maroon button works way better 👀🌸"
+          : "Hehe, you can't catch this button 💨";
+
+        // Calculate safe horizontal & vertical offset inside the arena so it never overlaps the Forgive button
+        const arenaWidth = madArena.clientWidth || 280;
+        const btnWidth = madBtn.offsetWidth || 160;
+        const maxOffsetX = Math.max(24, (arenaWidth - btnWidth) / 2);
+
+        // Alternate left/right side with randomness so every dodge feels lively
+        const direction = madAttempts % 2 === 0 ? 1 : -1;
+        const randomX = direction * (18 + Math.random() * Math.max(12, maxOffsetX - 18));
+        // Keep vertical offset small and mostly downward/neutral so it stays clear of the Forgive button above
+        const randomY = (Math.random() * 18) - 4;
+        const randomRotate = (Math.random() - 0.5) * 14;
+        const shrinkScale = Math.max(0.82, 1 - madAttempts * 0.025);
+
+        madBtn.style.transform = `translate(${randomX.toFixed(1)}px, ${randomY.toFixed(1)}px) rotate(${randomRotate.toFixed(1)}deg) scale(${shrinkScale.toFixed(2)})`;
+
+        // Gently grow the "Forgiven" button slightly to make it even more inviting
+        const forgiveScale = Math.min(1.06, 1 + madAttempts * 0.01);
+        forgiveBtn.style.transform = `scale(${forgiveScale.toFixed(2)})`;
+      }
+
+      // Trigger dodge on desktop hover and mobile touch/click
+      madBtn.addEventListener('mouseenter', dodgeMadButton);
+      madBtn.addEventListener('touchstart', dodgeMadButton, { passive: false });
+      madBtn.addEventListener('click', dodgeMadButton);
+
+      /**
+       * Mood Booster Toggle & Love Counter (Kiss & Hug)
+       */
+      moodBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const moodName = btn.getAttribute('data-mood');
+          hugCount++;
+
+          // Update counter badge with a tiny pop
+          hugCounterBadge.textContent = `Love sent: ${hugCount} 💕`;
+          hugCounterBadge.style.transform = 'scale(1.15)';
+          setTimeout(() => {
+            hugCounterBadge.style.transform = 'scale(1)';
+          }, 180);
+
+          // Toggle active visual state on the Kiss/Hug button
+          const isActive = btn.classList.contains('active-mood');
+          if (isActive) {
+            btn.classList.remove('active-mood', 'bg-maroonDeep', 'text-blushBg', 'border-maroonDeep');
+            btn.classList.add('bg-white', 'text-maroonDeep', 'border-babyPink');
+            selectedMoods.delete(moodName);
+          } else {
+            btn.classList.add('active-mood', 'bg-maroonDeep', 'text-blushBg', 'border-maroonDeep');
+            btn.classList.remove('bg-white', 'text-maroonDeep', 'border-babyPink');
+            selectedMoods.add(moodName);
+          }
+
+          // Update feedback line
+          const currentList = selectedMoods.size > 0
+            ? Array.from(selectedMoods).join(' & ')
+            : 'Sweet Kiss 😘 & Big Bear Hug 🤗';
+
+          moodFeedback.textContent = selectedMoods.size > 0
+            ? `Queued: ${currentList} ✨`
+            : 'Tap Kiss, Hug, or both to claim! 💕';
+          voucherChosenMood.textContent = `Bonus Claimed: ${currentList}`;
+
+          // Launch a mini burst of sparkles on tap
+          launchCelebration(22);
+        });
+      });
+
+      /**
+       * Primary "Okay fine, forgiven 🌸" Action
+       * Reveals the Peace Offering Voucher and triggers full petal & sparkle confetti.
+       */
+      forgiveBtn.addEventListener('click', () => {
+        decisionSection.classList.add('hidden');
+        voucherSection.classList.remove('hidden');
+
+        const currentList = selectedMoods.size > 0
+          ? Array.from(selectedMoods).join(' & ')
+          : 'Sweet Kiss 😘 & Big Bear Hug 🤗';
+        voucherChosenMood.textContent = `Bonus Claimed: ${currentList}`;
+
+        // Big celebration burst!
+        launchCelebration(110);
+      });
+
+      /**
+       * Clipboard Copy Fallback using document.execCommand('copy')
+       * Lets her copy a cute formatted text receipt to paste right back in chat.
+       */
+      copyReceiptBtn.addEventListener('click', () => {
+        const currentList = selectedMoods.size > 0
+          ? Array.from(selectedMoods).join(' & ')
+          : 'Sweet Kiss 😘 & Big Bear Hug 🤗';
+
+        const receiptText = `🌸 OFFICIAL PEACE OFFERING ACCEPTED 🌸\nStatus: Forgiven (for now 😌)\nClaimed: ${currentList}\nLove Taps: ${Math.max(1, hugCount)} 💕\nVoucher: 1x Full Control Over Our Next Hangout/Game Session 🎟️`;
+
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = receiptText;
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.opacity = '0';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+
+        try {
+          document.execCommand('copy');
+          copyStatus.textContent = 'Copied! Now paste it in our chat 💌✨';
+        } catch (err) {
+          copyStatus.textContent = 'Take a quick screenshot & send it over! 📸';
+        }
+
+        document.body.removeChild(tempTextarea);
+        launchCelebration(35);
+      });
+
+      /**
+       * Canvas Animation: Floating Lily Petals & Maroon/Gold Sparkles
+       */
+      const canvas = document.getElementById('celebration-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let animationFrameId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const palette = ['#FADADD', '#F4C2C2', '#800020', '#6B1D2F', '#FFD1DC', '#FFF0F5'];
+
+      function createParticle() {
+        const isPetal = Math.random() > 0.35;
+        return {
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 120,
+          size: isPetal ? (7 + Math.random() * 7) : (3 + Math.random() * 4),
+          speedY: 1.8 + Math.random() * 3.2,
+          speedX: (Math.random() - 0.5) * 2.2,
+          rotation: Math.random() * Math.PI * 2,
+          rotationSpeed: (Math.random() - 0.5) * 0.08,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          isPetal,
+          alpha: 0.95
+        };
+      }
+
+      function launchCelebration(count = 80) {
+        for (let i = 0; i < count; i++) {
+          particles.push(createParticle());
+        }
+        if (!animationFrameId) {
+          animateParticles();
+        }
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach((p) => {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.y * 0.02) * 0.6;
+          p.rotation += p.rotationSpeed;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+
+          if (p.isPetal) {
+            // Draw soft organic lily petal silhouette
+            ctx.beginPath();
+            ctx.moveTo(0, -p.size);
+            ctx.quadraticCurveTo(p.size * 0.85, 0, 0, p.size);
+            ctx.quadraticCurveTo(-p.size * 0.85, 0, 0, -p.size);
+            ctx.fill();
+          } else {
+            // Draw diamond sparkle
+            ctx.beginPath();
+            ctx.moveTo(0, -p.size);
+            ctx.lineTo(p.size * 0.6, 0);
+            ctx.lineTo(0, p.size);
+            ctx.lineTo(-p.size * 0.6, 0);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          ctx.restore();
+        });
+
+        // Remove particles that fall below the screen
+        particles = particles.filter((p) => p.y < canvas.height + 30);
+
+        if (particles.length > 0) {
+          animationFrameId = requestAnimationFrame(animateParticles);
+        } else {
+          animationFrameId = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
